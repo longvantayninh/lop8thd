@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKI lớp 7 NTP – Ôn tập Tin học Trắc nghiệm &amp; Tự luận</title>
+  <title>HKI lớp 8 THĐ – Ôn tập Tin học Trắc nghiệm &amp; Tự luận</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -110,7 +110,7 @@
           <span>📱</span>
           <span id="badgeText">LUYỆN TẬP • TIN HỌC</span>
         </div>
-        <h1 id="mainTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-1.5 drop-shadow-sm">HKI lớp 7 NTP</h1>
+        <h1 id="mainTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-1.5 drop-shadow-sm">HKI lớp 8 THĐ</h1>
         <p id="subTitle" class="text-sky-50 text-xs sm:text-base font-normal opacity-95">Trung Tâm Tin học Long Vân</p>
       </div>
     </div>
@@ -210,7 +210,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
         <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
           <span>📱</span>
-          <span id="subHeaderInfo">HKI lớp 7 NTP • Đã làm: 0/60</span>
+          <span id="subHeaderInfo">HKI lớp 8 THĐ • Đã làm: 0/60</span>
         </div>
         <span id="mcqPointsBadge" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
           60 câu • 10 điểm
@@ -440,7 +440,7 @@
 
     const DEFAULT_QUIZ_DATA = {
                 "badge": "LUYỆN TẬP • TIN HỌC",
-                "title": "HKI lớp 7 NTP",
+                "title": "HKI lớp 8 THĐ",
                 "subtitle": "Trung Tâm Tin học Long Vân",
                 "durationMinutes": 60,
                 "mcq": [
@@ -1672,7 +1672,7 @@
     function syncMetaFromInputsToDraft() {
       if (!draftData) return;
       draftData.badge = document.getElementById("editBadgeInput").value.trim() || "LUYỆN TẬP • TIN HỌC";
-      draftData.title = document.getElementById("editTitleInput").value.trim() || "HKI lớp 7 NTP";
+      draftData.title = document.getElementById("editTitleInput").value.trim() || "HKI lớp 8 THĐ";
       draftData.subtitle = document.getElementById("editSubtitleInput").value.trim() || "Trung Tâm Tin học Long Vân";
       const dur = parseInt(document.getElementById("editDurationInput").value, 10);
       draftData.durationMinutes = (!isNaN(dur) && dur > 0) ? dur : 60;
