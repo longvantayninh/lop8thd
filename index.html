@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKI lớp 7 NTP – Ôn tập Tin học Trắc nghiệm &amp; Tự luận</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero-banner {
+      background: linear-gradient(125deg, #1d4ed8 0%, #0284c7 52%, #06b6d4 100%);
+    }
+
+    .stat-card {
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -5px rgba(15, 23, 42, 0.12);
+    }
+
+    .option-pill {
+      transition: all 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .option-pill:hover:not(.locked) {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    .option-pill.selected:not(.locked) {
+      border-color: #2563eb;
+      background-color: #dbeafe;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+    }
+    .option-pill.correct {
+      border-color: #16a34a !important;
+      background-color: #dcfce7 !important;
+      color: #14532d;
+    }
+    .option-pill.wrong {
+      border-color: #dc2626 !important;
+      background-color: #fee2e2 !important;
+      color: #7f1d1d;
+    }
+    .option-pill.locked {
+      cursor: default;
+    }
+
+    .nav-grid-btn {
+      transition: all 0.14s ease;
+    }
+    .nav-grid-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. HEADER BANNER ==================== -->
+  <header class="hero-banner text-white pt-5 pb-16 sm:pt-6 sm:pb-20 px-4 relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cyan-300/15 blur-2xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="flex justify-between items-center gap-2 mb-3 flex-wrap">
+        <span ondblclick="enableTeacherMode(true)" class="text-xs sm:text-sm font-medium text-sky-100/90 inline-flex items-center gap-1.5 select-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          Hệ thống tự luyện tập trực tuyến
+        </span>
+
+        <div id="teacherTopActions" class="ml-auto hidden items-center gap-2">
+          <button onclick="openEditorModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 active:bg-white/30 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-semibold text-white transition shadow-sm" title="Thêm, sửa, xóa câu hỏi hoặc tải file HTML">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+            </svg>
+            <span>Thêm / Sửa đề</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-semibold tracking-wider uppercase mb-2.5 shadow-sm">
+          <span>📱</span>
+          <span id="badgeText">LUYỆN TẬP • TIN HỌC</span>
+        </div>
+        <h1 id="mainTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-1.5 drop-shadow-sm">HKI lớp 7 NTP</h1>
+        <p id="subTitle" class="text-sky-50 text-xs sm:text-base font-normal opacity-95">Trung Tâm Tin học Long Vân</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. NỘI DUNG CHÍNH ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 -mt-10 sm:-mt-12 pb-16 relative z-20">
+    <!-- Thống kê gọn + Chuyển tab -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 lg:w-[520px]">
+        <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
+          <div id="statMcqCount" class="text-xl sm:text-2xl font-extrabold text-blue-600">60</div>
+          <div class="text-[11px] sm:text-xs font-medium text-slate-500">Câu trắc nghiệm</div>
+        </div>
+        <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
+          <div id="statEssayCount" class="text-xl sm:text-2xl font-extrabold text-sky-600">8</div>
+          <div class="text-[11px] sm:text-xs font-medium text-slate-500">Câu tự luận</div>
+        </div>
+        <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
+          <div id="statProgressCount" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0/60</div>
+          <div id="statProgressLabel" class="text-[11px] sm:text-xs font-medium text-slate-500">Đã trả lời</div>
+        </div>
+      </div>
+
+      <nav aria-label="Chọn phần làm bài" class="flex items-center gap-2.5">
+        <button id="tabMcqBtn" onclick="switchTab('mcq')" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-sm bg-blue-600 text-white">
+          <span>📝</span>
+          <span>Phần 1: Trắc nghiệm</span>
+        </button>
+        <button id="tabEssayBtn" onclick="switchTab('essay')" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+          <span>✍️</span>
+          <span>Phần 2: Tự luận</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Thanh điều khiển trên cùng -->
+    <div id="examActionBar" class="sticky top-2 z-30 bg-white/95 backdrop-blur border border-slate-200/90 rounded-2xl shadow-sm px-3 sm:px-4 py-2.5 mb-5 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2">
+        <button onclick="resetMcqQuiz()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 transition">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          <span>Làm lại</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
+          <span class="hidden sm:inline">Thí sinh:</span>
+          <input
+            id="studentNameInput"
+            type="text"
+            placeholder="Nhập họ và tên..."
+            oninput="saveStudentName(this.value)"
+            class="w-36 sm:w-48 px-2.5 py-1.5 rounded-lg border border-blue-400/80 bg-white text-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/25"
+          />
+        </label>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Đồng hồ đếm ngược -->
+        <div id="timerPill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100/90 border border-slate-200/80 text-xs sm:text-sm font-bold text-slate-800 tabular-nums" title="Thời gian làm bài còn lại">
+          <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="timerDisplay">01 : 00 : 00</span>
+        </div>
+
+        <!-- Phóng to / thu nhỏ chữ -->
+        <button onclick="adjustFontSize(-1)" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold" title="Thu nhỏ cỡ chữ">
+          Q-
+        </button>
+        <button onclick="adjustFontSize(1)" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold" title="Phóng to cỡ chữ">
+          Q+
+        </button>
+
+        <!-- Nút đánh dấu câu hiện tại -->
+        <button onclick="flagCurrentQuestion()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 text-xs sm:text-sm font-semibold text-slate-700 transition" title="Đánh dấu câu hỏi đang xem">
+          <span>⚑</span>
+          <span class="hidden sm:inline">Đánh dấu</span>
+        </button>
+
+        <!-- Nộp bài -->
+        <button id="topSubmitBtn" onclick="submitMcqQuiz()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>Nộp bài</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 4. KHU VỰC PHẦN 1: TRẮC NGHIỆM (2 CỘT) ==================== -->
+    <section id="mcqSection" class="animate-fade-in">
+      <!-- Dòng tiêu đề nhỏ phía trên -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
+          <span>📱</span>
+          <span id="subHeaderInfo">HKI lớp 7 NTP • Đã làm: 0/60</span>
+        </div>
+        <span id="mcqPointsBadge" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          60 câu • 10 điểm
+        </span>
+      </div>
+
+      <!-- Hộp kết quả sau khi nộp bài -->
+      <div id="resultSummaryBox" class="hidden mb-5 p-5 rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50 to-emerald-50 border border-blue-200 shadow-sm animate-fade-in">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="text-center md:text-left">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold mb-1.5">
+              <span>🎉</span> KẾT QUẢ BÀI LÀM TRẮC NGHIỆM
+            </div>
+            <h3 id="resultScoreTitle" class="text-2xl font-extrabold text-slate-800">
+              Điểm của em: 0 / 10 điểm
+            </h3>
+            <p id="resultFeedbackText" class="text-sm text-slate-600 mt-0.5">
+              Em đã trả lời đúng 0/60 câu hỏi.
+            </p>
+          </div>
+          <button onclick="resetMcqQuiz()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-blue-700 font-bold text-sm border border-blue-200 shadow-sm transition">
+            <span>🔄 Làm lại bài</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bố cục 2 cột: Trái là danh sách câu hỏi, Phải là bảng Danh sách câu hỏi -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Cột trái (8/12) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="mcqQuestionsContainer" class="space-y-4"></div>
+
+          <!-- Nút nộp bài cuối trang -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="unansweredWarning" class="text-xs sm:text-sm text-amber-600 font-medium hidden">
+              ⚠️ Em còn một số câu chưa chọn đáp án, vẫn có thể nộp bài hoặc chọn nốt nhé!
+            </div>
+            <div class="flex items-center gap-2.5 ml-auto w-full sm:w-auto justify-end">
+              <button id="resetMcqBottomBtn" onclick="resetMcqQuiz()" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+                🔄 Làm lại từ đầu
+              </button>
+              <button id="submitMcqBtn" onclick="submitMcqQuiz()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+                <span>Nộp bài &amp; Chấm điểm</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải (4/12): Bảng Danh sách câu hỏi sticky -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-16">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <h2 class="text-sm sm:text-base font-bold text-slate-800">Danh sách câu hỏi</h2>
+              <span id="navAnsweredSummary" class="text-xs font-semibold text-slate-500">0/60 đã chọn</span>
+            </div>
+
+            <!-- Lưới ô số câu hỏi -->
+            <div id="questionNavGrid" class="grid grid-cols-5 gap-2 mb-5"></div>
+
+            <!-- Chú thích trạng thái -->
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 pt-3 border-t border-slate-100 text-xs text-slate-600">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-[3px] border border-slate-300 bg-white inline-block shrink-0"></span>
+                <span>Chưa làm</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-[3px] bg-blue-600 inline-block shrink-0"></span>
+                <span>Đã chọn</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-[3px] bg-amber-500 inline-block shrink-0"></span>
+                <span>Đánh dấu</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-[3px] bg-emerald-600 inline-block shrink-0"></span>
+                <span>Đúng (sau nộp)</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 5. KHU VỰC PHẦN 2: TỰ LUẬN ==================== -->
+    <section id="essaySection" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Phần 2. Tự luận</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Em hãy nhập câu trả lời của mình vào khung bên dưới, sau đó bấm <strong>"Xem gợi ý đáp án"</strong> để tự đối chiếu nhé!
+          </p>
+        </div>
+        <button id="toggleAllEssayBtn" onclick="toggleAllEssayAnswers()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs sm:text-sm border border-sky-200 transition shrink-0">
+          <span>💡</span>
+          <span id="toggleAllEssayText">Xem tất cả đáp án mẫu</span>
+        </button>
+      </div>
+
+      <div id="essayQuestionsContainer" class="mt-6 space-y-6"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200/80 py-6 px-4 text-center text-xs sm:text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>Trang luyện tập Tin học tương tác • Chúc các em học tốt!</p>
+      <div id="teacherFooterActions" class="hidden items-center gap-4">
+        <button onclick="openEditorModal()" class="text-blue-600 hover:text-blue-700 font-semibold underline underline-offset-4">
+          ⚙️ Chỉnh sửa đề &amp; Xuất file HTML
+        </button>
+        <button onclick="resetSavedBank()" class="text-slate-400 hover:text-red-600 text-xs underline underline-offset-4">
+          Khôi phục đề gốc
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. MODAL QUẢN LÝ / CHỈNH SỬA ĐỀ ==================== -->
+  <div id="editorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+      <div class="px-5 sm:px-7 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-800">Quản lý &amp; Chỉnh sửa bộ đề</h3>
+          <p class="text-xs text-slate-500">Thêm, sửa, xóa câu hỏi trực quan hoặc dán JSON, sau đó bấm <strong>"Tải file index.html"</strong> để đưa lên Netlify.</p>
+        </div>
+        <button onclick="closeEditorModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200/70 transition" aria-label="Đóng">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 overflow-y-auto space-y-6 flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-blue-50/60 p-4 rounded-2xl border border-blue-100">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Huy hiệu nhỏ trên cùng</label>
+            <input id="editBadgeInput" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu đề chính</label>
+            <input id="editTitleInput" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Phụ đề động viên</label>
+            <input id="editSubtitleInput" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Thời gian làm bài (phút)</label>
+            <input id="editDurationInput" type="number" min="1" max="300" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
+          <button id="modalTabVisualBtn" onclick="switchModalMode('visual')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
+            ✏️ Sửa từng câu trực quan
+          </button>
+          <button id="modalTabJsonBtn" onclick="switchModalMode('json')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            📋 Dán / Xuất dữ liệu JSON
+          </button>
+        </div>
+
+        <div id="visualEditorContainer" class="space-y-6">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">Danh sách câu hỏi Trắc nghiệm</h4>
+              <button onclick="addVisualMcqItem()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                + Thêm câu trắc nghiệm
+              </button>
+            </div>
+            <div id="visualMcqList" class="space-y-4"></div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">Danh sách câu hỏi Tự luận</h4>
+              <button onclick="addVisualEssayItem()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+                + Thêm câu tự luận
+              </button>
+            </div>
+            <div id="visualEssayList" class="space-y-4"></div>
+          </div>
+        </div>
+
+        <div id="jsonEditorContainer" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-slate-600">
+              Sao chép mã JSON hoặc dán bộ đề mới vào đây rồi bấm <strong>"Áp dụng đề mới"</strong>:
+            </p>
+            <button onclick="copyJsonToClipboard()" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+              📋 Sao chép JSON
+            </button>
+          </div>
+          <textarea id="jsonTextarea" rows="14" class="w-full p-3.5 rounded-2xl border border-slate-300 font-mono text-xs bg-slate-50 focus:outline-none focus:border-blue-500"></textarea>
+          <p id="jsonErrorMsg" class="text-xs text-red-600 font-semibold hidden"></p>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="exportStandaloneHtml()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition" title="Tải file index.html hoàn chỉnh để kéo thả lên Netlify">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span>Tải file index.html (đưa lên Netlify)</span>
+        </button>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <button onclick="closeEditorModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">
+            Hủy
+          </button>
+          <button onclick="saveEditorChanges()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+            💾 Áp dụng đề mới
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toastMessage" class="fixed bottom-5 right-5 z-50 items-center gap-2 px-4 py-3 rounded-xl bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xl hidden">
+    <span id="toastText">✅ Đã cập nhật bộ đề thành công!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = "longvan_tin7_ntp_quiz_v6";
+    const STUDENT_NAME_KEY = "longvan_quiz_student_name";
+
+    const DEFAULT_QUIZ_DATA = {
+                "badge": "LUYỆN TẬP • TIN HỌC",
+                "title": "HKI lớp 7 NTP",
+                "subtitle": "Trung Tâm Tin học Long Vân",
+                "durationMinutes": 60,
+                "mcq": [
+                            {
+                                        "question": "Công cụ tính toán đầu tiên của loài người dựa trên nguyên lí cơ học và có từ hàng nghìn năm trước là gì?",
+                                        "options": [
+                                                    "Bàn tính (như bàn tính của người Lưỡng Hà, Trung Quốc).",
+                                                    "Máy tính cơ học Pascaline của Blaise Pascal.",
+                                                    "Máy tính điện tử ENIAC.",
+                                                    "Thước tính logarit của William Oughtred."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Bàn tính (như bàn tính của người Lưỡng Hà, Trung Quốc)."
+                            },
+                            {
+                                        "question": "Ai là người đã sáng chế ra chiếc máy tính cơ học Pascaline vào năm 1642 để thực hiện phép cộng và phép trừ?",
+                                        "options": [
+                                                    "Charles Babbage.",
+                                                    "Blaise Pascal.",
+                                                    "Gottfried Leibniz.",
+                                                    "John von Neumann."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Blaise Pascal."
+                            },
+                            {
+                                        "question": "Nhà khoa học nào được mệnh danh là \"cha đẻ của máy tính\" nhờ thiết kế Máy phân tích (Analytical Engine) có các bộ phận giống máy tính ngày nay?",
+                                        "options": [
+                                                    "Blaise Pascal.",
+                                                    "Alan Turing.",
+                                                    "Charles Babbage.",
+                                                    "Howard Aiken."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Charles Babbage."
+                            },
+                            {
+                                        "question": "Chiếc máy tính cơ học của Gottfried Leibniz (năm 1673) có điểm cải tiến nổi bật nào so với máy tính Pascaline?",
+                                        "options": [
+                                                    "Sử dụng điện năng để vận hành hoàn toàn tự động.",
+                                                    "Có màn hình hiển thị kết quả tính toán bằng số.",
+                                                    "Có thể lưu trữ hàng nghìn chương trình khác nhau.",
+                                                    "Thực hiện được cả bốn phép tính cơ bản: cộng, trừ, nhân, chia."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Thực hiện được cả bốn phép tính cơ bản: cộng, trừ, nhân, chia."
+                            },
+                            {
+                                        "question": "Linh kiện điện tử chủ đạo được sử dụng trong máy tính thế hệ thứ nhất (khoảng từ năm 1945 đến 1955) là gì?",
+                                        "options": [
+                                                    "Đèn điện tử chân không.",
+                                                    "Bóng bán dẫn (Transistor).",
+                                                    "Mạch tích hợp (IC).",
+                                                    "Bộ vi xử lí (Microprocessor)."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Đèn điện tử chân không."
+                            },
+                            {
+                                        "question": "Máy tính ENIAC (ra đời năm 1946) thuộc thế hệ máy tính điện tử thứ mấy?",
+                                        "options": [
+                                                    "Thế hệ thứ hai.",
+                                                    "Thế hệ thứ nhất.",
+                                                    "Thế hệ thứ ba.",
+                                                    "Thế hệ thứ tư."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Thế hệ thứ nhất."
+                            },
+                            {
+                                        "question": "Sự ra đời của linh kiện nào đã đánh dấu bước chuyển sang máy tính điện tử thế hệ thứ hai (khoảng từ năm 1955 đến 1965)?",
+                                        "options": [
+                                                    "Đèn điện tử chân không.",
+                                                    "Mạch tích hợp cỡ lớn (VLSI).",
+                                                    "Bóng bán dẫn (Transistor).",
+                                                    "Bàn phím và chuột máy tính."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Bóng bán dẫn (Transistor)."
+                            },
+                            {
+                                        "question": "Máy tính điện tử thế hệ thứ ba (khoảng từ năm 1965 đến 1974) sử dụng công nghệ linh kiện nào sau đây?",
+                                        "options": [
+                                                    "Đèn điện tử chân không.",
+                                                    "Bóng bán dẫn rời rạc.",
+                                                    "Bánh răng cơ học.",
+                                                    "Mạch tích hợp (IC)."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Mạch tích hợp (IC)."
+                            },
+                            {
+                                        "question": "Đặc trưng nổi bật của máy tính thế hệ thứ tư (từ năm 1974 đến nay) là sự xuất hiện của thành phần nào?",
+                                        "options": [
+                                                    "Bộ vi xử lí (mạch tích hợp cỡ lớn và cực lớn).",
+                                                    "Đèn điện tử chân không kích thước lớn.",
+                                                    "Hệ thống rơ-le điện cơ.",
+                                                    "Bìa đục lỗ để nhập dữ liệu thủ công."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Bộ vi xử lí (mạch tích hợp cỡ lớn và cực lớn)."
+                            },
+                            {
+                                        "question": "Xu hướng phát triển chính của máy tính thế hệ thứ năm (từ những năm 1990 đến nay và tương lai) gắn liền với lĩnh vực nào?",
+                                        "options": [
+                                                    "Tăng kích thước máy tính lên cỡ căn phòng để tính toán nhanh hơn.",
+                                                    "Phát triển trí tuệ nhân tạo (AI), điện toán đám mây và kết nối vạn vật.",
+                                                    "Quay lại sử dụng công nghệ bóng bán dẫn để tiết kiệm chi phí.",
+                                                    "Loại bỏ hoàn toàn các thiết bị di động như điện thoại thông minh."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Phát triển trí tuệ nhân tạo (AI), điện toán đám mây và kết nối vạn vật."
+                            },
+                            {
+                                        "question": "Thông tin trong môi trường số được thể hiện dưới nhiều dạng khác nhau như văn bản, hình ảnh, âm thanh, video,... Điều này thể hiện đặc điểm nào của thông tin số?",
+                                        "options": [
+                                                    "Tính đa dạng.",
+                                                    "Tính bản quyền.",
+                                                    "Độ tin cậy khác nhau.",
+                                                    "Dung lượng lưu trữ nhỏ."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Tính đa dạng."
+                            },
+                            {
+                                        "question": "Nhờ sự phát triển của các thiết bị thông minh, cảm biến và mạng Internet, thông tin số hiện nay có đặc điểm gì về tốc độ và số lượng thu thập?",
+                                        "options": [
+                                                    "Được thu thập chậm và ít dần đi.",
+                                                    "Được thu thập ngày càng nhanh và nhiều.",
+                                                    "Chỉ được thu thập thủ công theo từng năm.",
+                                                    "Không thể thu thập tự động qua mạng."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Được thu thập ngày càng nhanh và nhiều."
+                            },
+                            {
+                                        "question": "Ai là chủ thể tham gia vào việc lưu trữ thông tin số với dung lượng khổng lồ hiện nay?",
+                                        "options": [
+                                                    "Chỉ có các cơ quan chính phủ.",
+                                                    "Chỉ có các tập đoàn công nghệ lớn.",
+                                                    "Nhiều tổ chức và cá nhân trên toàn cầu.",
+                                                    "Chỉ có các thư viện truyền thống."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Nhiều tổ chức và cá nhân trên toàn cầu."
+                            },
+                            {
+                                        "question": "Khi sử dụng một bài viết, hình ảnh hoặc bản nhạc của người khác đăng tải trên Internet, người dùng cần lưu ý đến đặc điểm nào của thông tin số?",
+                                        "options": [
+                                                    "Thông tin số không có chủ sở hữu.",
+                                                    "Thông tin số luôn miễn phí hoàn toàn.",
+                                                    "Thông tin số không thể sao chép được.",
+                                                    "Thông tin số có tính bản quyền."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Thông tin số có tính bản quyền."
+                            },
+                            {
+                                        "question": "Trên Internet, bên cạnh những nguồn thông tin chính thống, khoa học còn tồn tại nhiều tin giả, tin sai sự thật. Điều này phản ánh đặc điểm nào của thông tin số?",
+                                        "options": [
+                                                    "Có độ tin cậy rất khác nhau.",
+                                                    "Có tính bảo mật tuyệt đối.",
+                                                    "Luôn có độ chính xác 100%.",
+                                                    "Không thể kiểm chứng được nguồn gốc."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Có độ tin cậy rất khác nhau."
+                            },
+                            {
+                                        "question": "Phát biểu nào sau đây đúng khi nói về khả năng xử lí thông tin trong môi trường số?",
+                                        "options": [
+                                                    "Rất khó tìm kiếm và mất nhiều thời gian chuyển đổi.",
+                                                    "Có các công cụ tìm kiếm, chuyển đổi, truyền và xử lí hiệu quả.",
+                                                    "Chỉ có thể truyền tải thông tin trong phạm vi một tòa nhà.",
+                                                    "Không thể chuyển đổi từ dạng văn bản sang dạng âm thanh."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Có các công cụ tìm kiếm, chuyển đổi, truyền và xử lí hiệu quả."
+                            },
+                            {
+                                        "question": "Đặc điểm nào sau đây KHÔNG phải là đặc điểm của thông tin trong môi trường số?",
+                                        "options": [
+                                                    "Đa dạng về dạng thể hiện.",
+                                                    "Được lưu trữ với dung lượng khổng lồ.",
+                                                    "Chỉ tồn tại duy nhất dưới dạng văn bản thuần túy.",
+                                                    "Có tính bản quyền."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Chỉ tồn tại duy nhất dưới dạng văn bản thuần túy."
+                            },
+                            {
+                                        "question": "Việc các trạm quan trắc thời tiết tự động liên tục gửi dữ liệu về máy chủ mỗi giây minh họa rõ nhất cho đặc điểm nào của thông tin số?",
+                                        "options": [
+                                                    "Thông tin số có tính bản quyền.",
+                                                    "Thông tin số có độ tin cậy thấp.",
+                                                    "Thông tin số khó tìm kiếm.",
+                                                    "Thông tin số được thu thập ngày càng nhanh và nhiều."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Thông tin số được thu thập ngày càng nhanh và nhiều."
+                            },
+                            {
+                                        "question": "Đơn vị nào sau đây thường được dùng để nhắc tới quy mô lưu trữ khổng lồ của thông tin số trên các hệ thống điện toán đám mây toàn cầu?",
+                                        "options": [
+                                                    "Hàng tỉ Gigabytes (GB), Terabytes (TB) hoặc lớn hơn.",
+                                                    "Chỉ vài trăm Kilobytes (KB).",
+                                                    "Tối đa vài chục Megabytes (MB).",
+                                                    "Không vượt quá dung lượng một đĩa CD."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Hàng tỉ Gigabytes (GB), Terabytes (TB) hoặc lớn hơn."
+                            },
+                            {
+                                        "question": "Quyền của tác giả đối với tác phẩm số do mình sáng tạo ra được pháp luật bảo vệ thể hiện đặc điểm nào của thông tin số?",
+                                        "options": [
+                                                    "Tính đa dạng.",
+                                                    "Tính bản quyền.",
+                                                    "Tính tức thời.",
+                                                    "Tính công cộng."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Tính bản quyền."
+                            },
+                            {
+                                        "question": "Vì sao thông tin trong môi trường số lại có độ tin cậy rất khác nhau?",
+                                        "options": [
+                                                    "Vì máy tính thường xuyên tự động sửa nội dung văn bản.",
+                                                    "Vì các công cụ tìm kiếm luôn ưu tiên hiển thị tin giả.",
+                                                    "Vì bất kì ai cũng có thể dễ dàng đăng tải, chia sẻ thông tin lên mạng mà không qua kiểm duyệt.",
+                                                    "Vì thông tin số chỉ được tạo ra bởi các phần mềm giải trí."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Vì bất kì ai cũng có thể dễ dàng đăng tải, chia sẻ thông tin lên mạng mà không qua kiểm duyệt."
+                            },
+                            {
+                                        "question": "Công cụ nào dưới đây hỗ trợ người dùng tìm kiếm thông tin số một cách nhanh chóng và hiệu quả trên Internet?",
+                                        "options": [
+                                                    "Phần mềm diệt virus.",
+                                                    "Phần mềm nén tệp tin.",
+                                                    "Trình điều khiển máy in.",
+                                                    "Máy tìm kiếm (như Google, Bing)."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Máy tìm kiếm (như Google, Bing)."
+                            },
+                            {
+                                        "question": "Một bài báo điện tử có thể kết hợp đồng thời chữ viết, hình ảnh minh họa, biểu đồ động và video phỏng vấn. Điều này thể hiện đặc điểm gì?",
+                                        "options": [
+                                                    "Thông tin số rất đa dạng.",
+                                                    "Thông tin số có dung lượng nhỏ.",
+                                                    "Thông tin số không có bản quyền.",
+                                                    "Thông tin số rất khó truyền tải."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Thông tin số rất đa dạng."
+                            },
+                            {
+                                        "question": "Những thiết bị nào góp phần làm cho thông tin số được thu thập ngày càng nhanh và nhiều trong đời sống hiện nay?",
+                                        "options": [
+                                                    "Máy đánh chữ cơ học và bàn tính gảy.",
+                                                    "Điện thoại thông minh, camera giám sát, các thiết bị cảm biến IoT.",
+                                                    "Sách giáo khoa giấy và bảng đen.",
+                                                    "Máy chiếu phim nhựa truyền thống."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Điện thoại thông minh, camera giám sát, các thiết bị cảm biến IoT."
+                            },
+                            {
+                                        "question": "Hành động nào sau đây vi phạm đặc điểm “có tính bản quyền” của thông tin số?",
+                                        "options": [
+                                                    "Trích dẫn nguồn tác giả đầy đủ khi sử dụng tài liệu.",
+                                                    "Xin phép tác giả trước khi đăng lại một bức ảnh nghệ thuật.",
+                                                    "Sao chép toàn bộ nội dung sách điện tử của người khác rồi nhận là của mình.",
+                                                    "Chia sẻ đường liên kết (link) bài viết gốc từ báo điện tử chính thống."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Sao chép toàn bộ nội dung sách điện tử của người khác rồi nhận là của mình."
+                            },
+                            {
+                                        "question": "Khi nhận được một thông tin gây hoang mang trên mạng xã hội, dựa vào đặc điểm của thông tin số, em nên làm gì?",
+                                        "options": [
+                                                    "Chia sẻ ngay lập tức cho bạn bè cùng biết.",
+                                                    "Tin tưởng tuyệt đối vì thông tin trên mạng luôn đúng.",
+                                                    "Bình luận công kích người đăng tải thông tin.",
+                                                    "Kiểm tra nguồn gốc và đối chiếu với các trang thông tin chính thống."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Kiểm tra nguồn gốc và đối chiếu với các trang thông tin chính thống."
+                            },
+                            {
+                                        "question": "Việc sử dụng phần mềm chuyển đổi giọng nói thành văn bản (Speech-to-Text) cho thấy ưu thế nào của thông tin số?",
+                                        "options": [
+                                                    "Có các công cụ chuyển đổi và xử lí thông tin hiệu quả.",
+                                                    "Thông tin số không cần thiết bị lưu trữ.",
+                                                    "Thông tin số luôn có độ tin cậy tuyệt đối.",
+                                                    "Thông tin số không chịu sự điều chỉnh của luật bản quyền."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Có các công cụ chuyển đổi và xử lí thông tin hiệu quả."
+                            },
+                            {
+                                        "question": "Hiện nay, thông tin số được lưu trữ ở đâu?",
+                                        "options": [
+                                                    "Chỉ nằm trong bộ nhớ của một siêu máy tính duy nhất trên thế giới.",
+                                                    "Phân tán trên nhiều thiết bị số, máy chủ của các tổ chức và cá nhân khắp nơi.",
+                                                    "Chỉ được lưu trữ trong các ổ đĩa mềm.",
+                                                    "Chỉ được in ra giấy để lưu trữ trong kho."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Phân tán trên nhiều thiết bị số, máy chủ của các tổ chức và cá nhân khắp nơi."
+                            },
+                            {
+                                        "question": "Đặc điểm nào giúp người dùng dễ dàng gửi một tệp video dung lượng lớn cho bạn bè ở nửa vòng Trái Đất chỉ trong vài giây?",
+                                        "options": [
+                                                    "Thông tin số có tính bản quyền cao.",
+                                                    "Thông tin số có độ tin cậy khác nhau.",
+                                                    "Thông tin số có các công cụ truyền tải nhanh chóng, hiệu quả.",
+                                                    "Thông tin số được thu thập từ nhiều nguồn."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Thông tin số có các công cụ truyền tải nhanh chóng, hiệu quả."
+                            },
+                            {
+                                        "question": "Nhận định nào sau đây tổng hợp đúng nhất các đặc điểm cơ bản của thông tin trong môi trường số?",
+                                        "options": [
+                                                    "Đơn điệu, dung lượng nhỏ, không có bản quyền và luôn chính xác.",
+                                                    "Đa dạng, thu thập chậm, lưu trữ tập trung và không thể chuyển đổi.",
+                                                    "Chỉ gồm văn bản, dung lượng lớn, miễn phí sử dụng và khó tìm kiếm.",
+                                                    "Đa dạng, thu thập nhanh và nhiều, lưu trữ khổng lồ, có bản quyền, độ tin cậy khác nhau, xử lí hiệu quả."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Đa dạng, thu thập nhanh và nhiều, lưu trữ khổng lồ, có bản quyền, độ tin cậy khác nhau, xử lí hiệu quả."
+                            },
+                            {
+                                        "question": "Trong một buổi biểu diễn nghệ thuật có quy định không được ghi hình, bạn Minh lén dùng điện thoại quay lại toàn bộ tiết mục và đăng tải công khai lên mạng xã hội để thu hút lượt xem. Hành vi của bạn Minh thể hiện điều gì?",
+                                        "options": [
+                                                    "Vi phạm quy định về bản quyền và thiếu tôn trọng quyền sở hữu trí tuệ của nghệ sĩ, ban tổ chức.",
+                                                    "Thể hiện sự nhanh nhạy trong việc cập nhật và chia sẻ thông tin văn hóa đến cộng đồng.",
+                                                    "Hành vi bình thường vì buổi biểu diễn diễn ra ở nơi công cộng nên ai cũng có quyền quay phim.",
+                                                    "Chỉ vi phạm đạo đức nhẹ nếu video đó không mang lại doanh thu quảng cáo cho bạn Minh."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Vi phạm quy định về bản quyền và thiếu tôn trọng quyền sở hữu trí tuệ của nghệ sĩ, ban tổ chức."
+                            },
+                            {
+                                        "question": "Vì sao hành động tự ý chụp ảnh người khác trong tình huống nhạy cảm hoặc không đẹp mắt rồi đưa lên nhóm chat để trêu chọc bị coi là biểu hiện thiếu văn hóa và vi phạm pháp luật?",
+                                        "options": [
+                                                    "Vì làm tốn dung lượng bộ nhớ của thiết bị số và làm chậm tốc độ đường truyền mạng.",
+                                                    "Vì xâm phạm quyền của cá nhân đối với hình ảnh, gây tổn thương danh dự, nhân phẩm người khác.",
+                                                    "Vì các ứng dụng nhắn tin không cho phép gửi hình ảnh chưa qua chỉnh sửa.",
+                                                    "Vì hành động này chỉ được phép thực hiện khi có sự đồng ý của quản trị viên nhóm chat."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Vì xâm phạm quyền của cá nhân đối với hình ảnh, gây tổn thương danh dự, nhân phẩm người khác."
+                            },
+                            {
+                                        "question": "Khi muốn nghe nhạc hoặc xem phim trên Internet, bạn Lan thường tìm đến các trang web lậu cung cấp miễn phí các tác phẩm có bản quyền thay vì sử dụng các nền tảng chính thống. Hành vi của bạn Lan cần được hiểu như thế nào cho đúng?",
+                                        "options": [
+                                                    "Là cách tiết kiệm chi phí thông minh, phù hợp với lứa tuổi học sinh chưa có thu nhập.",
+                                                    "Không vi phạm pháp luật vì bạn Lan chỉ xem trực tuyến chứ không tải tệp tin về máy tính.",
+                                                    "Là hành vi tiếp tay cho việc vi phạm bản quyền, gây thiệt hại kinh tế và làm giảm động lực sáng tạo của tác giả.",
+                                                    "Là biểu hiện của việc khai thác hiệu quả tài nguyên thông tin mở trên không gian mạng."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Là hành vi tiếp tay cho việc vi phạm bản quyền, gây thiệt hại kinh tế và làm giảm động lực sáng tạo của tác giả."
+                            },
+                            {
+                                        "question": "Bạn Hùng tải một bài văn mẫu trên mạng về, chỉ sửa lại tên tác giả thành tên mình rồi nộp cho giáo viên để lấy điểm. Hành vi này thuộc nhóm biểu hiện nào sau đây?",
+                                        "options": [
+                                                    "Biết cách ứng dụng công nghệ thông tin để nâng cao hiệu quả học tập.",
+                                                    "Chia sẻ tri thức mở trong môi trường giáo dục số.",
+                                                    "Khai thác thông tin hợp pháp phục vụ mục đích nghiên cứu cá nhân.",
+                                                    "Vi phạm đạo đức học đường và xâm phạm quyền tác giả (đạo văn)."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Vi phạm đạo đức học đường và xâm phạm quyền tác giả (đạo văn)."
+                            },
+                            {
+                                        "question": "Hành động lén ghi âm cuộc trò chuyện riêng tư giữa hai người bạn rồi gửi cho người thứ ba nghe mà không có sự đồng ý của hai người đó bị phê phán vì lí do nào dưới đây?",
+                                        "options": [
+                                                    "Xâm phạm bí mật đời tư của cá nhân, gây mất niềm tin và làm rạn nứt các mối quan hệ.",
+                                                    "Làm giảm chất lượng âm thanh của tệp ghi âm khi truyền qua môi trường số.",
+                                                    "Vi phạm quy định về thời lượng lưu trữ dữ liệu âm thanh trên điện thoại thông minh.",
+                                                    "Chỉ sai khi nội dung cuộc trò chuyện đó có nhắc đến thông tin tài khoản ngân hàng."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Xâm phạm bí mật đời tư của cá nhân, gây mất niềm tin và làm rạn nứt các mối quan hệ."
+                            },
+                            {
+                                        "question": "Trong giờ học trực tuyến, một số học sinh cố tình bật micro phát ra tiếng ồn lạ hoặc vẽ bậy lên màn hình chia sẻ của giáo viên. Biểu hiện này phản ánh điều gì?",
+                                        "options": [
+                                                    "Sự năng động, hài hước giúp không khí lớp học trực tuyến bớt căng thẳng.",
+                                                    "Hành vi thiếu văn hóa, thiếu tôn trọng thầy cô và làm ảnh hưởng đến quyền học tập của tập thể.",
+                                                    "Lỗi kĩ thuật khách quan do đường truyền Internet không ổn định gây ra.",
+                                                    "Cách kiểm tra tính năng bảo mật của phần mềm dạy học trực tuyến."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Hành vi thiếu văn hóa, thiếu tôn trọng thầy cô và làm ảnh hưởng đến quyền học tập của tập thể."
+                            },
+                            {
+                                        "question": "Bạn Nam mua một phần mềm học tiếng Anh có bản quyền, sau đó bẻ khóa (crack) và chia sẻ miễn phí lên diễn đàn cho mọi người cùng tải. Giải thích nào sau đây đúng nhất về hành vi của bạn Nam?",
+                                        "options": [
+                                                    "Là hành động hào phóng, giúp nhiều bạn nghèo có cơ hội tiếp cận phần mềm học tập tốt.",
+                                                    "Không vi phạm pháp luật vì bạn Nam đã bỏ tiền ra mua phần mềm đó một cách hợp pháp.",
+                                                    "Là hành vi vi phạm pháp luật về sở hữu trí tuệ vì tự ý can thiệp kĩ thuật và phát tán trái phép sản phẩm.",
+                                                    "Chỉ vi phạm quy tắc cộng đồng của diễn đàn chứ không ảnh hưởng đến nhà phát triển phần mềm."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Là hành vi vi phạm pháp luật về sở hữu trí tuệ vì tự ý can thiệp kĩ thuật và phát tán trái phép sản phẩm."
+                            },
+                            {
+                                        "question": "Khi tham gia bình luận dưới một bài viết chia sẻ quan điểm cá nhân trên mạng xã hội, nhiều tài khoản sử dụng lời lẽ thô tục, miệt thị ngoại hình của người đăng bài. Hành vi này được đánh giá như thế nào?",
+                                        "options": [
+                                                    "Là quyền tự do ngôn luận tuyệt đối của mỗi công dân trên không gian mạng.",
+                                                    "Là cách góp ý thẳng thắn giúp người đăng bài nhận ra khuyết điểm của bản thân.",
+                                                    "Không gây hậu quả nghiêm trọng vì lời nói trên mạng ảo không tác động đến đời thực.",
+                                                    "Là biểu hiện ứng xử thiếu văn hóa, xúc phạm danh dự, nhân phẩm người khác và có thể bị xử phạt theo pháp luật."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Là biểu hiện ứng xử thiếu văn hóa, xúc phạm danh dự, nhân phẩm người khác và có thể bị xử phạt theo pháp luật."
+                            },
+                            {
+                                        "question": "Tại sao việc tự ý sử dụng các bức ảnh nghệ thuật của nhiếp ảnh gia đăng tải trên Internet để in lên áo thun bán kiếm lời mà không xin phép lại bị coi là vi phạm pháp luật?",
+                                        "options": [
+                                                    "Vì đã xâm phạm quyền tài sản và quyền nhân thân của tác giả đối với tác phẩm nhiếp ảnh.",
+                                                    "Vì hình ảnh tải từ Internet thường có độ phân giải thấp, không đảm bảo chất lượng in ấn.",
+                                                    "Vì pháp luật cấm tuyệt đối việc sử dụng hình ảnh trên mạng vào mục đích kinh doanh.",
+                                                    "Vì người bán chưa ghi rõ tên trang web nơi đã tải bức ảnh đó về."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Vì đã xâm phạm quyền tài sản và quyền nhân thân của tác giả đối với tác phẩm nhiếp ảnh."
+                            },
+                            {
+                                        "question": "Trong một chuyến tham quan bảo tàng có biển báo \"Cấm chụp ảnh\", bạn Hoa vẫn tắt đèn flash để chụp lén các hiện vật quý hiếm. Lập luận nào sau đây chỉ ra đúng bản chất sai trái của hành vi này?",
+                                        "options": [
+                                                    "Chụp ảnh không đèn flash làm hình ảnh bị mờ, không có giá trị lưu niệm.",
+                                                    "Hành vi này thể hiện sự thiếu ý thức chấp hành nội quy nơi công cộng và xâm phạm quy định bảo vệ di sản, bản quyền trưng bày.",
+                                                    "Việc chụp ảnh trong bảo tàng chỉ bị cấm đối với các máy ảnh chuyên nghiệp, không áp dụng cho điện thoại.",
+                                                    "Bạn Hoa chỉ sai nếu đăng những bức ảnh đó lên mạng xã hội, còn giữ riêng thì hoàn toàn hợp lệ."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Hành vi này thể hiện sự thiếu ý thức chấp hành nội quy nơi công cộng và xâm phạm quy định bảo vệ di sản, bản quyền trưng bày."
+                            },
+                            {
+                                        "question": "Điểm khác biệt cơ bản nhất về hành vi của địa chỉ tương đối và địa chỉ tuyệt đối khi thực hiện thao tác sao chép công thức là gì?",
+                                        "options": [
+                                                    "Địa chỉ tương đối tự động thay đổi theo vị trí mới, còn địa chỉ tuyệt đối luôn giữ nguyên không đổi.",
+                                                    "Địa chỉ tương đối chỉ dùng được cho phép cộng, còn địa chỉ tuyệt đối dùng cho mọi phép tính.",
+                                                    "Địa chỉ tương đối luôn có kí hiệu dấu $ ở phía trước, còn địa chỉ tuyệt đối thì không có.",
+                                                    "Địa chỉ tương đối cố định cả hàng và cột, còn địa chỉ tuyệt đối chỉ cố định tên cột."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Địa chỉ tương đối tự động thay đổi theo vị trí mới, còn địa chỉ tuyệt đối luôn giữ nguyên không đổi."
+                            },
+                            {
+                                        "question": "Vì sao trong bảng tính điện tử cần sử dụng địa chỉ tuyệt đối thay vì chỉ dùng địa chỉ tương đối cho mọi công thức?",
+                                        "options": [
+                                                    "Vì địa chỉ tương đối không thể tham chiếu đến các ô nằm ở các cột phía bên phải công thức.",
+                                                    "Vì nhiều bài toán cần tham chiếu cố định đến một ô chứa hằng số hoặc tỉ lệ chung khi sao chép công thức cho cả bảng.",
+                                                    "Vì phần mềm bảng tính chỉ cho phép sao chép công thức khi trong công thức có ít nhất một địa chỉ tuyệt đối.",
+                                                    "Vì địa chỉ tuyệt đối giúp tốc độ tính toán của phần mềm bảng tính nhanh hơn gấp nhiều lần."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Vì nhiều bài toán cần tham chiếu cố định đến một ô chứa hằng số hoặc tỉ lệ chung khi sao chép công thức cho cả bảng."
+                            },
+                            {
+                                        "question": "Sự khác nhau về cấu trúc kí hiệu giữa địa chỉ tương đối và địa chỉ tuyệt đối của ô tính C5 được thể hiện như thế nào?",
+                                        "options": [
+                                                    "Địa chỉ tương đối viết là $C$5, còn địa chỉ tuyệt đối viết là C5.",
+                                                    "Địa chỉ tương đối viết là C$5, còn địa chỉ tuyệt đối viết là $C5.",
+                                                    "Địa chỉ tương đối viết là C5, còn địa chỉ tuyệt đối viết là $C$5.",
+                                                    "Địa chỉ tương đối viết là #C#5, còn địa chỉ tuyệt đối viết là @C@5."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Địa chỉ tương đối viết là C5, còn địa chỉ tuyệt đối viết là $C$5."
+                            },
+                            {
+                                        "question": "Khi người dùng thêm dấu $ vào trước cả tên cột và tên hàng của một địa chỉ ô (ví dụ từ B3 thành $B$3), tác dụng thực chất của kí hiệu này là gì?",
+                                        "options": [
+                                                    "Chuyển giá trị số trong ô B3 thành đơn vị tiền tệ đô la Mỹ.",
+                                                    "Báo hiệu cho phần mềm bảng tính bỏ qua ô B3 khi thực hiện tính toán.",
+                                                    "Cho phép ô B3 tự động thay đổi giá trị mỗi khi sao chép sang trang tính khác.",
+                                                    "Khoá chặt vị trí cột B và hàng 3 để địa chỉ tham chiếu không bị dịch chuyển khi sao chép công thức."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Khoá chặt vị trí cột B và hàng 3 để địa chỉ tham chiếu không bị dịch chuyển khi sao chép công thức."
+                            },
+                            {
+                                        "question": "Khi lập bảng tính tiền thưởng cho nhân viên dựa trên một mức thưởng cố định đặt tại ô F1, lí do nào giải thích đúng việc phải dùng $F$1 trong công thức?",
+                                        "options": [
+                                                    "Nếu dùng F1, khi sao chép công thức xuống các hàng dưới, địa chỉ sẽ đổi thành F2, F3... làm sai lệch mức thưởng quy định.",
+                                                    "Nếu dùng F1, phần mềm bảng tính sẽ báo lỗi #VALUE! ngay khi nhấn phím Enter để kết thúc nhập công thức.",
+                                                    "Nếu dùng F1, kết quả tính toán ở các hàng bên dưới sẽ luôn bằng 0 do không tìm thấy dữ liệu.",
+                                                    "Nếu dùng F1, công thức chỉ tính được cho nhân viên đầu tiên mà không thể thực hiện thao tác sao chép."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Nếu dùng F1, khi sao chép công thức xuống các hàng dưới, địa chỉ sẽ đổi thành F2, F3... làm sai lệch mức thưởng quy định."
+                            },
+                            {
+                                        "question": "So với địa chỉ tuyệt đối ($A$1), địa chỉ hỗn hợp (như $A1 hoặc A$1) có điểm gì khác biệt khi sao chép công thức?",
+                                        "options": [
+                                                    "Địa chỉ hỗn hợp thay đổi cả tên cột lẫn tên hàng bất kể sao chép theo chiều nào.",
+                                                    "Địa chỉ hỗn hợp chỉ giữ cố định thành phần (cột hoặc hàng) có dấu $ đứng trước, thành phần còn lại vẫn thay đổi.",
+                                                    "Địa chỉ hỗn hợp luôn giữ nguyên cả cột và hàng giống hệt địa chỉ tuyệt đối nhưng dùng trong hàm thống kê.",
+                                                    "Địa chỉ hỗn hợp chỉ thay đổi khi sao chép sang trang tính mới, còn trong cùng trang tính thì giữ nguyên."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Địa chỉ hỗn hợp chỉ giữ cố định thành phần (cột hoặc hàng) có dấu $ đứng trước, thành phần còn lại vẫn thay đổi."
+                            },
+                            {
+                                        "question": "Trong quá trình sắp xếp dữ liệu (Bài 6) hoặc lọc dữ liệu trên một bảng có chứa công thức tham chiếu đến một ô hệ số nằm ngoài bảng, vì sao ô hệ số đó cần dùng địa chỉ tuyệt đối?",
+                                        "options": [
+                                                    "Để ngăn không cho chức năng sắp xếp làm thay đổi giá trị bên trong ô hệ số đó.",
+                                                    "Vì chức năng lọc dữ liệu chỉ hoạt động trên các cột có chứa kí hiệu địa chỉ tuyệt đối.",
+                                                    "Để đảm bảo mọi dòng dữ liệu trong bảng sau khi tạo công thức luôn trỏ đúng về duy nhất ô hệ số đó.",
+                                                    "Vì địa chỉ tương đối sẽ tự động bị xoá mất kí hiệu dấu bằng (=) khi người dùng sắp xếp bảng."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Để đảm bảo mọi dòng dữ liệu trong bảng sau khi tạo công thức luôn trỏ đúng về duy nhất ô hệ số đó."
+                            },
+                            {
+                                        "question": "Khi tạo vùng dữ liệu tổng hợp để vẽ biểu đồ tỉ lệ doanh thu các tháng so với tổng doanh thu cả năm đặt tại ô E15, tại sao phải dùng địa chỉ tuyệt đối $E$15 trong công thức tính tỉ lệ của từng tháng?",
+                                        "options": [
+                                                    "Vì biểu đồ hình quạt tròn chỉ nhận dữ liệu từ các ô có chứa địa chỉ tuyệt đối.",
+                                                    "Vì nếu dùng E15, phần mềm sẽ tự động cộng dồn doanh thu các tháng vào ô E15.",
+                                                    "Vì địa chỉ tương đối không thể dùng làm mẫu số trong phép tính chia tỉ lệ phần trăm.",
+                                                    "Vì mẫu số (tổng doanh thu cả năm) của mọi tháng đều phải lấy từ một ô duy nhất là E15 khi sao chép công thức."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Vì mẫu số (tổng doanh thu cả năm) của mọi tháng đều phải lấy từ một ô duy nhất là E15 khi sao chép công thức."
+                            },
+                            {
+                                        "question": "Bản chất của sự thay đổi địa chỉ tương đối khi sao chép công thức từ ô nguồn sang ô đích là gì?",
+                                        "options": [
+                                                    "Phần mềm duy trì nguyên vẹn khoảng cách tương đối (số hàng, số cột lệch nhau) giữa ô chứa công thức và ô được tham chiếu.",
+                                                    "Phần mềm tự động tăng tên cột thêm một chữ cái và tăng chỉ số hàng thêm một đơn vị bất kể hướng sao chép.",
+                                                    "Phần mềm thay thế địa chỉ ô tham chiếu bằng địa chỉ của ô nằm ngay liền kề phía trên ô đích.",
+                                                    "Phần mềm giữ nguyên tên cột của ô tham chiếu và chỉ thay đổi chỉ số hàng cho trùng với hàng của ô đích."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Phần mềm duy trì nguyên vẹn khoảng cách tương đối (số hàng, số cột lệch nhau) giữa ô chứa công thức và ô được tham chiếu."
+                            },
+                            {
+                                        "question": "Tại ô C2 có công thức =A2+B2. Khi sao chép công thức này xuống ô C5, công thức tại ô C5 trở thành =A5+B5. Giải thích nào sau đây là chính xác?",
+                                        "options": [
+                                                    "Do vị trí đích nằm ở hàng 5 nên phần mềm tự động gắn số 5 vào sau mọi tên cột có trong công thức.",
+                                                    "Do ô đích C5 dịch chuyển xuống dưới 3 hàng so với ô nguồn C2 nên các địa chỉ tương đối cũng tăng thêm 3 hàng.",
+                                                    "Do cột C không thay đổi nên phần mềm mặc định chỉ cập nhật lại chỉ số hàng cho phù hợp với dữ liệu mới.",
+                                                    "Do công thức ban đầu không có hàm tính toán nên phần mềm tự động tịnh tiến hàng theo thứ tự tăng dần."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Do ô đích C5 dịch chuyển xuống dưới 3 hàng so với ô nguồn C2 nên các địa chỉ tương đối cũng tăng thêm 3 hàng."
+                            },
+                            {
+                                        "question": "Tại ô D4 có công thức =B4*C4. Nếu sao chép công thức từ ô D4 sang ô F4 (cùng hàng 4, dịch sang phải 2 cột), công thức tại ô F4 sẽ thay đổi như thế nào và vì sao?",
+                                        "options": [
+                                                    "Thành =B6*C6, vì dịch chuyển 2 vị trí nên chỉ số hàng của các địa chỉ tương đối tăng thêm 2 đơn vị.",
+                                                    "Vẫn là =B4*C4, vì sao chép trên cùng một hàng thì địa chỉ tương đối không bao giờ thay đổi.",
+                                                    "Thành =D4*E4, vì ô đích dịch sang phải 2 cột nên tên cột của các địa chỉ tương đối cũng dịch sang phải 2 cột.",
+                                                    "Thành =C4*D4, vì phần mềm luôn lấy hai ô liền kề ngay bên trái ô đích để đưa vào công thức nhân."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Thành =D4*E4, vì ô đích dịch sang phải 2 cột nên tên cột của các địa chỉ tương đối cũng dịch sang phải 2 cột."
+                            },
+                            {
+                                        "question": "Tại ô E3 có công thức =C3*$H$1. Khi sao chép công thức này xuống ô E7, kết quả công thức tại ô E7 là gì và giải thích nào đúng?",
+                                        "options": [
+                                                    "Thành =C7*$H$5, vì sao chép xuống dưới 4 hàng nên tất cả các chỉ số hàng trong công thức đều tăng thêm 4.",
+                                                    "Thành =G3*$H$1, vì sao chép 4 bước nên tên cột C dịch chuyển sang phải 4 cột thành cột G.",
+                                                    "Thành =C3*$H$1, vì trong công thức có chứa địa chỉ tuyệt đối nên toàn bộ công thức được giữ nguyên.",
+                                                    "Thành =C7*$H$1, vì C3 là địa chỉ tương đối nên tăng 4 hàng thành C7, còn $H$1 là địa chỉ tuyệt đối nên giữ nguyên."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Thành =C7*$H$1, vì C3 là địa chỉ tương đối nên tăng 4 hàng thành C7, còn $H$1 là địa chỉ tuyệt đối nên giữ nguyên."
+                            },
+                            {
+                                        "question": "Tại ô B2 có công thức =A2+10. Khi sao chép công thức từ ô B2 sang ô D5, công thức tại ô D5 biến đổi thành gì?",
+                                        "options": [
+                                                    "=C5+10 (vì dịch sang phải 2 cột từ B sang D nên A thành C; dịch xuống 3 hàng từ 2 sang 5 nên 2 thành 5).",
+                                                    "=D5+10 (vì phần mềm luôn lấy ô liền kề bên trái của ô đích D5 để thay thế cho địa chỉ tương đối cũ).",
+                                                    "=A5+10 (vì địa chỉ tương đối chỉ thay đổi chỉ số hàng khi sao chép chéo qua nhiều hàng và nhiều cột).",
+                                                    "=C2+10 (vì tên cột thay đổi theo chiều ngang nhưng chỉ số hàng được giữ cố định như ở ô gốc B2)."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: =C5+10 (vì dịch sang phải 2 cột từ B sang D nên A thành C; dịch xuống 3 hàng từ 2 sang 5 nên 2 thành 5)."
+                            },
+                            {
+                                        "question": "Một học sinh nhập công thức =SUM(B2:B10) tại ô B11 để tính tổng điểm môn Tin học của tổ 1. Khi sao chép công thức sang ô C11 (tổ 2) và D11 (tổ 3), công thức tự động đổi thành =SUM(C2:C10) và =SUM(D2:D10). Cơ chế nào đã tạo ra sự thuận tiện này?",
+                                        "options": [
+                                                    "Cơ chế tự động nhận diện tiêu đề cột của phần mềm bảng tính để chọn đúng vùng dữ liệu tương ứng.",
+                                                    "Sự thay đổi của địa chỉ tương đối theo chiều ngang: khi sao chép sang phải 1 cột, vùng tham chiếu cũng tịnh tiến sang phải 1 cột.",
+                                                    "Chức năng lọc dữ liệu tự động điều chỉnh phạm vi của hàm SUM sao cho khớp với từng cột dữ liệu.",
+                                                    "Địa chỉ vùng B2:B10 mặc định là địa chỉ hỗn hợp nên cột tự động thay đổi còn hàng được khoá cố định."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Sự thay đổi của địa chỉ tương đối theo chiều ngang: khi sao chép sang phải 1 cột, vùng tham chiếu cũng tịnh tiến sang phải 1 cột."
+                            },
+                            {
+                                        "question": "Tại ô D5 có công thức =C5-$B$2. Nếu sao chép công thức này lên ô D2 (dịch lên trên 3 hàng), công thức tại ô D2 sẽ là gì?",
+                                        "options": [
+                                                    "=C8-$B$2 (vì khi sao chép trong cùng một cột thì chỉ số hàng luôn được cộng thêm số bước di chuyển).",
+                                                    "=C2-$B$1 (vì dịch lên 3 hàng nhưng chỉ số hàng nhỏ nhất của trang tính là 1 nên B2 chỉ giảm về B1).",
+                                                    "=C2-$B$2 (vì địa chỉ tương đối C5 dịch lên 3 hàng thành C2, còn địa chỉ tuyệt đối $B$2 không đổi).",
+                                                    "=C5-$B$2 (vì thao tác sao chép ngược lên phía trên không làm kích hoạt cơ chế cập nhật địa chỉ tương đối)."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: =C2-$B$2 (vì địa chỉ tương đối C5 dịch lên 3 hàng thành C2, còn địa chỉ tuyệt đối $B$2 không đổi)."
+                            },
+                            {
+                                        "question": "Tại ô C4 có công thức =$A4+B$2. Khi sao chép công thức này sang ô E6 (dịch sang phải 2 cột, xuống dưới 2 hàng), công thức tại ô E6 trở thành gì?",
+                                        "options": [
+                                                    "=$C6+D$4 (vì cả hai địa chỉ đều là địa chỉ hỗn hợp nên cả cột và hàng đều dịch chuyển 2 đơn vị).",
+                                                    "=$A4+B$2 (vì có dấu $ xuất hiện trong cả hai địa chỉ nên toàn bộ công thức không bị thay đổi).",
+                                                    "=$C4+B$4 (vì thành phần đứng ngay sau dấu $ sẽ tự động thay đổi theo vị trí của ô đích).",
+                                                    "=$A6+D$2 (vì ở $A4 cột A cố định còn hàng 4 tăng 2 thành 6; ở B$2 cột B dịch phải 2 thành D còn hàng 2 cố định)."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: =$A6+D$2 (vì ở $A4 cột A cố định còn hàng 4 tăng 2 thành 6; ở B$2 cột B dịch phải 2 thành D còn hàng 2 cố định)."
+                            },
+                            {
+                                        "question": "Nếu sao chép một công thức từ ô D3 sang ô B3 (dịch sang trái 2 cột), địa chỉ tương đối nào sau đây trong công thức gốc sẽ gây ra lỗi tham chiếu (#REF!) và vì sao?",
+                                        "options": [
+                                                    "Địa chỉ B3 hoặc A3, vì khi dịch sang trái 2 cột sẽ vượt quá giới hạn cột đầu tiên (cột A) của trang tính.",
+                                                    "Địa chỉ D3, vì địa chỉ tương đối không được phép trùng với tên cột của ô đích sau khi sao chép.",
+                                                    "Địa chỉ E3, vì khi dịch sang trái 2 cột sẽ biến thành C3 trùng với cột nằm giữa ô nguồn và ô đích.",
+                                                    "Địa chỉ $A$3, vì địa chỉ tuyệt đối không cho phép sao chép công thức theo hướng từ phải sang trái."
+                                        ],
+                                        "answer": 0,
+                                        "explanation": "Đáp án đúng là A: Địa chỉ B3 hoặc A3, vì khi dịch sang trái 2 cột sẽ vượt quá giới hạn cột đầu tiên (cột A) của trang tính."
+                            },
+                            {
+                                        "question": "Trong bảng tính quản lí bán hàng (Bài 5), cột D là 'Số lượng', cột E là 'Đơn giá', cột F là 'Thành tiền'. Tại ô F3 nhập =D3*E3 rồi sao chép xuống F4, F5. Vì sao kết quả ở F4, F5 vẫn tính đúng cho từng mặt hàng mà không bị lấy nhầm số liệu của hàng 3?",
+                                        "options": [
+                                                    "Vì phần mềm bảng tính tự động lưu trữ công thức dưới dạng văn bản và chỉ thay số khi người dùng nhấn F9.",
+                                                    "Vì D3 và E3 là địa chỉ tương đối nên khi sao chép xuống hàng 4, hàng 5, chúng tự động đổi thành D4*E4 và D5*E5.",
+                                                    "Vì cột F được định dạng là cột kết quả nên luôn tự động nhân hai ô nằm liền kề bên trái của cùng hàng đó.",
+                                                    "Vì thao tác kéo nút điền (Fill Handle) chỉ sao chép định dạng phép nhân chứ không sao chép địa chỉ ô gốc."
+                                        ],
+                                        "answer": 1,
+                                        "explanation": "Đáp án đúng là B: Vì D3 và E3 là địa chỉ tương đối nên khi sao chép xuống hàng 4, hàng 5, chúng tự động đổi thành D4*E4 và D5*E5."
+                            },
+                            {
+                                        "question": "Tại sao khi sao chép công thức có chứa địa chỉ tương đối theo chiều dọc (từ trên xuống dưới trong cùng một cột), chỉ số hàng của địa chỉ tương đối thay đổi nhưng tên cột lại giữ nguyên?",
+                                        "options": [
+                                                    "Vì tên cột trong địa chỉ tương đối luôn được phần mềm mặc định khoá cố định giống như có dấu $.",
+                                                    "Vì các dữ liệu cùng loại trong bảng tính luôn được bố trí theo từng cột nên cột không bao giờ đổi.",
+                                                    "Vì độ lệch theo chiều ngang giữa ô nguồn và ô đích bằng 0 cột, chỉ có độ lệch theo chiều dọc (số hàng) thay đổi.",
+                                                    "Vì trong bảng tính điện tử, tên cột chỉ thay đổi khi người dùng thực hiện lệnh cắt (Cut) và dán (Paste)."
+                                        ],
+                                        "answer": 2,
+                                        "explanation": "Đáp án đúng là C: Vì độ lệch theo chiều ngang giữa ô nguồn và ô đích bằng 0 cột, chỉ có độ lệch theo chiều dọc (số hàng) thay đổi."
+                            },
+                            {
+                                        "question": "So sánh hai thao tác với ô B2 chứa công thức =A2*2: Thao tác 1 là sao chép (Copy) B2 dán sang C3; Thao tác 2 là di chuyển (Cut) B2 dán sang C3. Công thức tại C3 khác nhau như thế nào và vì sao?",
+                                        "options": [
+                                                    "Cả hai thao tác đều cho công thức tại C3 là =B3*2 vì địa chỉ tương đối luôn đổi theo vị trí mới.",
+                                                    "Thao tác 1 giữ nguyên =A2*2, còn Thao tác 2 đổi thành =B3*2 do di chuyển làm thay đổi liên kết ô.",
+                                                    "Cả hai thao tác đều giữ nguyên =A2*2 vì công thức chỉ có một địa chỉ tương đối duy nhất.",
+                                                    "Thao tác 1 đổi thành =B3*2 để giữ khoảng cách tương đối khi nhân bản công thức; Thao tác 2 giữ nguyên =A2*2 vì chỉ dời vị trí ô chứa công thức."
+                                        ],
+                                        "answer": 3,
+                                        "explanation": "Đáp án đúng là D: Thao tác 1 đổi thành =B3*2 để giữ khoảng cách tương đối khi nhân bản công thức; Thao tác 2 giữ nguyên =A2*2 vì chỉ dời vị trí ô chứa công thức."
+                            }
+                ],
+                "essay": [
+                            {
+                                        "question": "Câu 1. Quản lí thư viện nhà trường có bảng tính danh sách 500 lượt mượn sách gồm các cột: Họ tên học sinh, Lớp, Tên sách, Ngày mượn, Trạng thái (Đã trả/Chưa trả). Em hãy nêu tình huống thực tế cần dùng chức năng lọc dữ liệu trong bảng trên và trình bày cách lọc ra các học sinh lớp 8A chưa trả sách.",
+                                        "sampleAnswer": "- Giúp thủ thư nhanh chóng trích xuất danh sách học sinh quá hạn chưa trả sách theo từng lớp để nhắc nhở thu hồi sách kịp thời, không phải dò tìm thủ công trên 500 dòng dữ liệu.\n- Chọn vùng dữ liệu, vào thẻ Data chọn Filter. Nhấn mũi tên tại cột Lớp, chỉ tích chọn 8A; tiếp tục nhấn mũi tên tại cột Trạng thái, chỉ tích chọn Chưa trả rồi nhấn OK."
+                            },
+                            {
+                                        "question": "Câu 2. Sau đợt quyên góp sách giáo khoa cũ của các lớp khối 8 (8A1, 8A2, 8A3, 8A4), Chi đội muốn báo cáo trực quan trong buổi sinh hoạt dưới cờ để so sánh số lượng sách đóng góp của từng lớp. Em hãy đề xuất loại biểu đồ phù hợp nhất cho tình huống này và nêu các bước cơ bản để tạo biểu đồ đó trong phần mềm bảng tính.",
+                                        "sampleAnswer": "- Chọn biểu đồ cột (Column Chart) vì biểu đồ cột giúp trực quan hóa và so sánh trực tiếp độ chênh lệch số lượng sách quyên góp giữa các lớp 8A1, 8A2, 8A3, 8A4 một cách rõ ràng nhất.\n- Chọn khối ô dữ liệu gồm cột Tên lớp và Số lượng sách. Vào thẻ Insert, trong nhóm Charts chọn biểu đồ cột (Column), sau đó chỉnh sửa tiêu đề biểu đồ phù hợp."
+                            },
+                            {
+                                        "question": "Câu 3. Giáo viên chủ nhiệm gửi cho em một tệp văn bản Word chứa bảng thống kê điểm thi đua của tổ trong 4 tuần. Em cần đưa bảng này sang phần mềm bảng tính để tính tổng điểm và vẽ biểu đồ. Hãy trình bày thao tác sao chép dữ liệu từ tệp văn bản sang trang tính và cách xử lí khi định dạng cột bị lệch.",
+                                        "sampleAnswer": "- Mở tệp Word, chọn toàn bộ bảng dữ liệu và nhấn Ctrl + C. Mở phần mềm bảng tính, chọn ô bắt đầu (ví dụ ô A1) và nhấn Ctrl + V để dán dữ liệu.\n- Chọn vùng dữ liệu vừa dán, dùng lệnh Clear Formats (hoặc chọn Paste Values khi dán) để xóa định dạng cũ, sau đó nháy đúp chuột vào ranh giới cột để tự động điều chỉnh độ rộng."
+                            },
+                            {
+                                        "question": "Câu 4. Trong hội khỏe Phù Đổng cấp trường, ban tổ chức lưu kết quả chạy cự li 100m của các vận động viên trên trang tính với cột Thành tích (tính bằng giây). Hãy nêu lí do thực tế cần sắp xếp dữ liệu bảng này và trình bày cách sắp xếp để tìm ra 3 vận động viên chạy nhanh nhất (thời gian ít nhất).",
+                                        "sampleAnswer": "- Giúp ban tổ chức dễ dàng xếp hạng thứ tự thành tích thi đấu từ cao xuống thấp, đảm bảo tính chính xác, công bằng và nhanh chóng trao giải cho các vận động viên xuất sắc.\n- Chọn một ô bất kì trong cột Thành tích, vào thẻ Data, trong nhóm Sort & Filter chọn lệnh Sort Smallest to Largest (A→Z) để xếp thời gian tăng dần; 3 dòng đầu là 3 người chạy nhanh nhất."
+                            },
+                            {
+                                        "question": "Câu 5. Gia đình em dự định tổ chức tiệc sinh nhật với ngân sách tối đa 2.000.000 đồng. Trên trang tính, em lập bảng dự trù kinh phí gồm các cột: Tên món, Đơn giá, Số lượng, Thành tiền (tại cột D). Hãy nêu công thức tính Thành tiền, Tổng chi phí và cách sử dụng địa chỉ tuyệt đối khi tính thêm 10% thuế VAT (ô F1) cho toàn bộ hóa đơn.",
+                                        "sampleAnswer": "- Tại ô D2 nhập công thức =B2*C2 rồi sao chép xuống các dòng dưới để tính Thành tiền từng món. Tại ô cuối cột Thành tiền dùng hàm =SUM(D2:Dn) để tính Tổng chi phí.\n- Dùng địa chỉ tuyệt đối $F$1 khi nhân với ô thuế VAT (ví dụ: =D2*(1+$F$1)) để khi sao chép công thức xuống các dòng khác, địa chỉ ô chứa tỉ lệ thuế không bị thay đổi."
+                            },
+                            {
+                                        "question": "Câu 6. Để chuẩn bị cho hội chợ Xuân của lớp, tổ em nhập thông tin các mặt hàng bán ra vào trang tính gồm: Tên hàng, Giá nhập, Giá bán, Số lượng bán. Hãy đề xuất cách lập công thức tính Lợi nhuận cho từng mặt hàng và vận dụng công cụ bảng tính để xác định nhanh mặt hàng mang lại lợi nhuận cao nhất cho tổ.",
+                                        "sampleAnswer": "- Tại cột Lợi nhuận (ví dụ cột E), nhập công thức =(C2-B2)*D2 (tức là (Giá bán - Giá nhập) * Số lượng bán) rồi sao chép công thức cho toàn bộ các mặt hàng.\n- Sử dụng chức năng sắp xếp giảm dần (Sort Largest to Smallest) trên cột Lợi nhuận để đưa mặt hàng có lợi nhuận cao nhất lên đầu bảng, hoặc dùng hàm =MAX(E2:En) để tìm giá trị lớn nhất."
+                            },
+                            {
+                                        "question": "Câu 7. Để chuẩn bị cho buổi sinh hoạt ngoại khóa về chủ đề bảo vệ môi trường tại địa phương, nhóm của em được giao nhiệm vụ tìm kiếm số liệu thống kê chính xác về lượng rác thải nhựa tại Việt Nam trong năm 2026 để đưa vào bài trình chiếu. Em hãy nêu từ khóa tìm kiếm phù hợp và trình bày cách đánh giá độ tin cậy của nguồn thông tin tìm được trên Internet.",
+                                        "sampleAnswer": "- Từ khóa tìm kiếm phù hợp: \"thống kê lượng rác thải nhựa tại Việt Nam năm 2026\". Đặt cụm từ trong dấu ngoặc kép giúp máy tìm kiếm trả về kết quả chính xác.\n- Đánh giá độ tin cậy: Ưu tiên các trang web chính thống có tên miền .gov.vn, .edu.vn hoặc báo chí uy tín; kiểm tra rõ tác giả và thời gian đăng tải bài viết."
+                            },
+                            {
+                                        "question": "Câu 8. Để chuẩn bị cho buổi ngoại khóa tìm hiểu về các di sản văn hóa thế giới tại Việt Nam được UNESCO công nhận, em cần thu thập số liệu chính xác về năm công nhận và đặc điểm nổi bật của từng di sản. Em hãy trình bày các bước chủ động tìm kiếm thông tin trên Internet và cách lưu trữ, xử lí dữ liệu thu được để hoàn thành nhiệm vụ.",
+                                        "sampleAnswer": "- Sử dụng từ khóa nâng cao: Gõ cú pháp \"di tích Cố đô Huế\" filetype:pdf vào ô tìm kiếm để chỉ lọc ra các tệp tài liệu định dạng PDF chứa đúng cụm từ khóa.\n- Cách lưu trữ thông tin: Tải tệp PDF về thư mục dự án trên máy tính, đặt tên tệp gợi nhớ và ghi lại đường dẫn (URL) nguồn để trích dẫn."
+                            }
+                ]
+    };
+
+    let quizData = loadQuizData();
+    let userAnswers = {};
+    let flaggedQuestions = {};
+    let currentQuestionIndex = 0;
+    let isSubmitted = false;
+    let essayAnswers = {};
+    let fontScaleStep = 0;
+    let remainingSeconds = (quizData.durationMinutes || 60) * 60;
+    let timerInterval = null;
+    let draftData = null;
+
+    function loadQuizData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.mcq) && Array.isArray(parsed.essay)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("Không đọc được dữ liệu lưu trữ, dùng đề mặc định.", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_QUIZ_DATA));
+    }
+
+    function saveQuizData(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        console.warn("Không lưu được vào localStorage:", e);
+      }
+    }
+
+    function saveStudentName(name) {
+      try {
+        localStorage.setItem(STUDENT_NAME_KEY, name);
+      } catch (e) {}
+    }
+
+    function loadStudentName() {
+      try {
+        const saved = localStorage.getItem(STUDENT_NAME_KEY);
+        if (saved) {
+          const input = document.getElementById("studentNameInput");
+          if (input) input.value = saved;
+        }
+      } catch (e) {}
+    }
+
+    function enableTeacherMode(showToast = false) {
+      document.getElementById("teacherTopActions")?.classList.remove("hidden");
+      document.getElementById("teacherTopActions")?.classList.add("flex");
+      document.getElementById("teacherFooterActions")?.classList.remove("hidden");
+      document.getElementById("teacherFooterActions")?.classList.add("flex");
+      if (showToast) showToastMessage("🔓 Đã mở chế độ chỉnh sửa đề!");
+    }
+
+    function initApp() {
+      loadStudentName();
+      if (window.location.hash.includes("edit") || new URLSearchParams(window.location.search).get("edit") === "1") {
+        enableTeacherMode(false);
+      }
+      applyHeaderAndStats();
+      renderMcqSection();
+      renderEssaySection();
+      startTimer();
+    }
+
+    function applyHeaderAndStats() {
+      const badge = quizData.badge || "LUYỆN TẬP • TIN HỌC";
+      const title = quizData.title || "HKI lớp 7 NTP";
+      const subtitle = quizData.subtitle || "Trung Tâm Tin học Long Vân";
+      const mcqCount = quizData.mcq.length;
+      const essayCount = quizData.essay.length;
+      const answeredCount = Object.keys(userAnswers).length;
+
+      document.getElementById("badgeText").textContent = badge;
+      document.getElementById("mainTitle").textContent = title;
+      document.getElementById("subTitle").textContent = subtitle;
+      document.title = `${title} – Ôn tập Tin học Trắc nghiệm & Tự luận`;
+
+      document.getElementById("statMcqCount").textContent = mcqCount;
+      document.getElementById("statEssayCount").textContent = essayCount;
+      document.getElementById("statProgressCount").textContent = `${answeredCount}/${mcqCount}`;
+      document.getElementById("subHeaderInfo").textContent = `${title} • Đã làm: ${answeredCount}/${mcqCount}`;
+      document.getElementById("mcqPointsBadge").textContent = `${mcqCount} câu • 10 điểm`;
+      document.getElementById("navAnsweredSummary").textContent = `${answeredCount}/${mcqCount} đã chọn`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      remainingSeconds = (Number(quizData.durationMinutes) || 60) * 60;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          submitMcqQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const h = Math.floor(remainingSeconds / 3600);
+      const m = Math.floor((remainingSeconds % 3600) / 60);
+      const s = remainingSeconds % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      const el = document.getElementById("timerDisplay");
+      if (el) el.textContent = `${pad(h)} : ${pad(m)} : ${pad(s)}`;
+    }
+
+    function adjustFontSize(delta) {
+      fontScaleStep = Math.max(-2, Math.min(4, fontScaleStep + delta));
+      const container = document.getElementById("mcqQuestionsContainer");
+      if (container) {
+        container.style.fontSize = `${100 + fontScaleStep * 8}%`;
+      }
+      showToastMessage(fontScaleStep === 0 ? "🔤 Cỡ chữ mặc định" : `🔤 Cỡ chữ: ${100 + fontScaleStep * 8}%`);
+    }
+
+    function flagCurrentQuestion() {
+      const idx = currentQuestionIndex;
+      if (flaggedQuestions[idx]) {
+        delete flaggedQuestions[idx];
+        showToastMessage(`Bỏ đánh dấu Câu ${idx + 1}`);
+      } else {
+        flaggedQuestions[idx] = true;
+        showToastMessage(`⚑ Đã đánh dấu Câu ${idx + 1}`);
+      }
+      renderQuestionNavGrid();
+      updateQuestionFlagBadges();
+    }
+
+    function updateQuestionFlagBadges() {
+      quizData.mcq.forEach((_, idx) => {
+        const badge = document.getElementById(`flagBadge_${idx}`);
+        if (badge) {
+          if (flaggedQuestions[idx]) badge.classList.remove("hidden");
+          else badge.classList.add("hidden");
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      const mcqSection = document.getElementById("mcqSection");
+      const essaySection = document.getElementById("essaySection");
+      const tabMcqBtn = document.getElementById("tabMcqBtn");
+      const tabEssayBtn = document.getElementById("tabEssayBtn");
+
+      if (tab === "mcq") {
+        mcqSection.classList.remove("hidden");
+        essaySection.classList.add("hidden");
+        tabMcqBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-sm bg-blue-600 text-white";
+        tabEssayBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50";
+      } else {
+        mcqSection.classList.add("hidden");
+        essaySection.classList.remove("hidden");
+        tabEssayBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-sm bg-blue-600 text-white";
+        tabMcqBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50";
+      }
+    }
+
+    function renderMcqSection() {
+      const container = document.getElementById("mcqQuestionsContainer");
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      container.innerHTML = "";
+
+      quizData.mcq.forEach((item, qIdx) => {
+        const card = document.createElement("div");
+        card.id = `mcqCard_${qIdx}`;
+        card.onmouseenter = () => { currentQuestionIndex = qIdx; };
+        card.onclick = () => { currentQuestionIndex = qIdx; };
+        card.className = "bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-sm transition-all";
+
+        const optionsHtml = (item.options || []).map((optText, oIdx) => {
+          const letter = letters[oIdx] || String(oIdx + 1);
+          return `
+            <div
+              id="opt_${qIdx}_${oIdx}"
+              onclick="selectMcqOption(${qIdx}, ${oIdx})"
+              class="option-pill flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-700"
+            >
+              <span id="optBadge_${qIdx}_${oIdx}" class="w-7 h-7 rounded-full border border-slate-300 bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
+                ${letter}
+              </span>
+              <span class="flex-1 leading-snug">${escapeHtml(optText)}</span>
+              <span id="optMark_${qIdx}_${oIdx}" class="text-sm font-bold hidden"></span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-3.5">
+            <div class="flex items-start gap-2.5">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-extrabold text-xs shrink-0 border border-blue-100">
+                Câu ${qIdx + 1}
+              </span>
+              <h3 class="font-bold text-slate-800 text-[15px] leading-snug">${escapeHtml(item.question)}</h3>
+            </div>
+            <span id="flagBadge_${qIdx}" class="${flaggedQuestions[qIdx] ? "" : "hidden"} inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold shrink-0">
+              ⚑ Đánh dấu
+            </span>
+          </div>
+          <div class="space-y-2.5">
+            ${optionsHtml}
+          </div>
+          <div id="mcqFeedback_${qIdx}" class="hidden mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      renderQuestionNavGrid();
+      applyHeaderAndStats();
+    }
+
+    function renderQuestionNavGrid() {
+      const grid = document.getElementById("questionNavGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      quizData.mcq.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.onclick = () => scrollToQuestion(idx);
+
+        let cls = "nav-grid-btn h-9 rounded-lg text-xs font-bold flex items-center justify-center border ";
+        const isAnswered = userAnswers[idx] !== undefined;
+        const isFlagged = !!flaggedQuestions[idx];
+
+        if (isSubmitted) {
+          const isCorrect = isAnswered && Number(userAnswers[idx]) === Number(item.answer);
+          if (isCorrect) {
+            cls += "bg-emerald-600 text-white border-emerald-600";
+          } else if (isAnswered) {
+            cls += "bg-red-500 text-white border-red-500";
+          } else {
+            cls += "bg-slate-100 text-slate-500 border-slate-200";
+          }
+        } else {
+          if (isFlagged) {
+            cls += "bg-amber-500 text-white border-amber-500 ring-2 ring-amber-200";
+          } else if (isAnswered) {
+            cls += "bg-blue-600 text-white border-blue-600";
+          } else {
+            cls += "bg-white text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50/50";
+          }
+        }
+
+        btn.className = cls;
+        grid.appendChild(btn);
+      });
+    }
+
+    function scrollToQuestion(idx) {
+      currentQuestionIndex = idx;
+      const el = document.getElementById(`mcqCard_${idx}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("ring-2", "ring-blue-400");
+        setTimeout(() => el.classList.remove("ring-2", "ring-blue-400"), 900);
+      }
+    }
+
+    function selectMcqOption(qIdx, oIdx) {
+      if (isSubmitted) return;
+      currentQuestionIndex = qIdx;
+      userAnswers[qIdx] = oIdx;
+
+      const optionsCount = (quizData.mcq[qIdx].options || []).length;
+      for (let i = 0; i < optionsCount; i++) {
+        const pill = document.getElementById(`opt_${qIdx}_${i}`);
+        const badge = document.getElementById(`optBadge_${qIdx}_${i}`);
+        if (!pill || !badge) continue;
+        if (i === oIdx) {
+          pill.classList.add("selected");
+          badge.className = "w-7 h-7 rounded-full bg-blue-600 text-white border border-blue-600 font-bold text-xs flex items-center justify-center shrink-0";
+        } else {
+          pill.classList.remove("selected");
+          badge.className = "w-7 h-7 rounded-full border border-slate-300 bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0";
+        }
+      }
+
+      applyHeaderAndStats();
+      renderQuestionNavGrid();
+    }
+
+    function submitMcqQuiz(autoByTimer = false) {
+      if (isSubmitted) return;
+      const total = quizData.mcq.length;
+      if (total === 0) return;
+
+      const answeredCount = Object.keys(userAnswers).length;
+      if (!autoByTimer && answeredCount < total) {
+        const ok = confirm(`Em mới chọn ${answeredCount}/${total} câu trắc nghiệm. Em có chắc muốn nộp bài ngay không?`);
+        if (!ok) return;
+      }
+
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      let correctCount = 0;
+      const letters = ["A", "B", "C", "D", "E", "F"];
+
+      quizData.mcq.forEach((item, qIdx) => {
+        const chosen = userAnswers[qIdx];
+        const correctIdx = Number(item.answer);
+        const optionsCount = (item.options || []).length;
+
+        for (let i = 0; i < optionsCount; i++) {
+          const pill = document.getElementById(`opt_${qIdx}_${i}`);
+          const mark = document.getElementById(`optMark_${qIdx}_${i}`);
+          if (!pill) continue;
+          pill.classList.remove("selected");
+          pill.classList.add("locked");
+
+          if (i === correctIdx) {
+            pill.classList.add("correct");
+            if (mark) {
+              mark.textContent = "✓ Đúng";
+              mark.className = "text-xs font-extrabold text-emerald-700";
+            }
+          } else if (chosen !== undefined && Number(chosen) === i) {
+            pill.classList.add("wrong");
+            if (mark) {
+              mark.textContent = "✗ Chọn sai";
+              mark.className = "text-xs font-extrabold text-red-700";
+            }
+          }
+        }
+
+        const isRight = chosen !== undefined && Number(chosen) === correctIdx;
+        if (isRight) correctCount++;
+
+        const fb = document.getElementById(`mcqFeedback_${qIdx}`);
+        if (fb) {
+          fb.classList.remove("hidden");
+          const correctLetter = letters[correctIdx] || "";
+          const expText = item.explanation || `Đáp án đúng là ${correctLetter}.`;
+          if (isRight) {
+            fb.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900";
+            fb.innerHTML = `<strong>✅ Chính xác!</strong> ${escapeHtml(expText)}`;
+          } else {
+            const chosenText = chosen !== undefined ? `Em chọn <strong>${letters[chosen]}</strong>.` : "Em chưa chọn đáp án.";
+            fb.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-900";
+            fb.innerHTML = `<strong>❌ Chưa chính xác.</strong> ${chosenText} Đáp án đúng là <strong>${correctLetter}</strong>. ${escapeHtml(expText)}`;
+          }
+        }
+      });
+
+      const score = ((correctCount / total) * 10).toFixed(2).replace(/\.00$/, "");
+      const studentName = document.getElementById("studentNameInput")?.value.trim();
+      const namePrefix = studentName ? `${studentName} – ` : "";
+
+      document.getElementById("resultScoreTitle").textContent = `${namePrefix}Điểm của em: ${score} / 10 điểm`;
+      let comment = "Cố gắng thêm nhé, hãy xem lại lời giải từng câu để nhớ bài lâu hơn!";
+      const ratio = correctCount / total;
+      if (ratio >= 0.9) comment = "Xuất sắc tuyệt đối! Kiến thức Tin học của em rất vững!";
+      else if (ratio >= 0.75) comment = "Làm bài rất tốt! Chỉ cần lưu ý thêm vài chi tiết nhỏ là đạt điểm tối đa.";
+      else if (ratio >= 0.5) comment = "Khá ổn! Em hãy ôn lại những câu tô đỏ để củng cố thêm nhé.";
+
+      document.getElementById("resultFeedbackText").textContent =
+        `Em trả lời đúng ${correctCount}/${total} câu trắc nghiệm. ${comment}`;
+      document.getElementById("resultSummaryBox").classList.remove("hidden");
+
+      document.getElementById("statProgressCount").textContent = `${correctCount}/${total}`;
+      document.getElementById("statProgressLabel").textContent = "Số câu đúng";
+      document.getElementById("subHeaderInfo").textContent = `${quizData.title} • Đúng: ${correctCount}/${total} (${score} điểm)`;
+
+      document.getElementById("submitMcqBtn").classList.add("hidden");
+      document.getElementById("topSubmitBtn").classList.add("hidden");
+      document.getElementById("resetMcqBottomBtn").classList.remove("hidden");
+
+      renderQuestionNavGrid();
+      document.getElementById("resultSummaryBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetMcqQuiz() {
+      userAnswers = {};
+      flaggedQuestions = {};
+      isSubmitted = false;
+
+      document.getElementById("resultSummaryBox").classList.add("hidden");
+      document.getElementById("submitMcqBtn").classList.remove("hidden");
+      document.getElementById("topSubmitBtn").classList.remove("hidden");
+      document.getElementById("resetMcqBottomBtn").classList.add("hidden");
+      document.getElementById("statProgressLabel").textContent = "Đã trả lời";
+
+      renderMcqSection();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderEssaySection() {
+      const container = document.getElementById("essayQuestionsContainer");
+      container.innerHTML = "";
+
+      quizData.essay.forEach((item, eIdx) => {
+        const block = document.createElement("div");
+        block.className = "p-5 sm:p-6 rounded-2xl bg-slate-50/80 border border-slate-200/90 space-y-4";
+
+        const savedText = essayAnswers[eIdx] || "";
+        block.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-sky-600 text-white font-extrabold text-xs sm:text-sm shrink-0">
+              Câu ${eIdx + 1}
+            </span>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed pt-0.5">
+              ${escapeHtml(item.question)}
+            </h3>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1.5">Bài làm của em:</label>
+            <textarea
+              rows="4"
+              placeholder="Gõ câu trả lời của em tại đây..."
+              oninput="essayAnswers[${eIdx}] = this.value"
+              class="w-full p-3.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition"
+            >${escapeHtml(savedText)}</textarea>
+          </div>
+
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <button
+              onclick="toggleSingleEssayAnswer(${eIdx})"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-700 font-bold text-xs sm:text-sm border border-sky-200 shadow-2xs transition"
+            >
+              <span>💡</span>
+              <span id="essayBtnLabel_${eIdx}">Xem gợi ý đáp án</span>
+            </button>
+          </div>
+
+          <div id="essaySampleBox_${eIdx}" class="hidden p-4 rounded-xl bg-emerald-50/90 border border-emerald-200 text-slate-700 text-xs sm:text-sm leading-relaxed animate-fade-in">
+            <div class="font-extrabold text-emerald-800 mb-1">📌 Gợi ý đáp án / Ý chính cần đạt:</div>
+            <div class="whitespace-pre-line">${escapeHtml(item.sampleAnswer)}</div>
+          </div>
+        `;
+
+        container.appendChild(block);
+      });
+    }
+
+    function toggleSingleEssayAnswer(eIdx) {
+      const box = document.getElementById(`essaySampleBox_${eIdx}`);
+      const label = document.getElementById(`essayBtnLabel_${eIdx}`);
+      if (!box || !label) return;
+      const isHidden = box.classList.contains("hidden");
+      if (isHidden) {
+        box.classList.remove("hidden");
+        label.textContent = "Ẩn gợi ý đáp án";
+      } else {
+        box.classList.add("hidden");
+        label.textContent = "Xem gợi ý đáp án";
+      }
+    }
+
+    let allEssayShown = false;
+    function toggleAllEssayAnswers() {
+      allEssayShown = !allEssayShown;
+      quizData.essay.forEach((_, idx) => {
+        const box = document.getElementById(`essaySampleBox_${idx}`);
+        const label = document.getElementById(`essayBtnLabel_${idx}`);
+        if (box && label) {
+          if (allEssayShown) {
+            box.classList.remove("hidden");
+            label.textContent = "Ẩn gợi ý đáp án";
+          } else {
+            box.classList.add("hidden");
+            label.textContent = "Xem gợi ý đáp án";
+          }
+        }
+      });
+      document.getElementById("toggleAllEssayText").textContent =
+        allEssayShown ? "Ẩn tất cả đáp án mẫu" : "Xem tất cả đáp án mẫu";
+    }
+
+    function openEditorModal() {
+      draftData = JSON.parse(JSON.stringify(quizData));
+      document.getElementById("editBadgeInput").value = draftData.badge || "";
+      document.getElementById("editTitleInput").value = draftData.title || "";
+      document.getElementById("editSubtitleInput").value = draftData.subtitle || "";
+      document.getElementById("editDurationInput").value = draftData.durationMinutes || 60;
+
+      switchModalMode("visual");
+      renderVisualEditor();
+
+      const modal = document.getElementById("editorModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeEditorModal() {
+      const modal = document.getElementById("editorModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      draftData = null;
+    }
+
+    function switchModalMode(mode) {
+      const visualBtn = document.getElementById("modalTabVisualBtn");
+      const jsonBtn = document.getElementById("modalTabJsonBtn");
+      const visualCont = document.getElementById("visualEditorContainer");
+      const jsonCont = document.getElementById("jsonEditorContainer");
+      document.getElementById("jsonErrorMsg").classList.add("hidden");
+
+      if (mode === "visual") {
+        visualBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition";
+        jsonBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        visualCont.classList.remove("hidden");
+        jsonCont.classList.add("hidden");
+        renderVisualEditor();
+      } else {
+        syncMetaFromInputsToDraft();
+        jsonBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition";
+        visualBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        visualCont.classList.add("hidden");
+        jsonCont.classList.remove("hidden");
+        document.getElementById("jsonTextarea").value = JSON.stringify(draftData, null, 2);
+      }
+    }
+
+    function syncMetaFromInputsToDraft() {
+      if (!draftData) return;
+      draftData.badge = document.getElementById("editBadgeInput").value.trim() || "LUYỆN TẬP • TIN HỌC";
+      draftData.title = document.getElementById("editTitleInput").value.trim() || "HKI lớp 7 NTP";
+      draftData.subtitle = document.getElementById("editSubtitleInput").value.trim() || "Trung Tâm Tin học Long Vân";
+      const dur = parseInt(document.getElementById("editDurationInput").value, 10);
+      draftData.durationMinutes = (!isNaN(dur) && dur > 0) ? dur : 60;
+    }
+
+    function renderVisualEditor() {
+      if (!draftData) return;
+      const mcqListEl = document.getElementById("visualMcqList");
+      const essayListEl = document.getElementById("visualEssayList");
+      const letters = ["A", "B", "C", "D"];
+
+      mcqListEl.innerHTML = "";
+      draftData.mcq.forEach((item, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3";
+        const opts = item.options || ["", "", "", ""];
+
+        wrap.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-blue-700 uppercase">Câu trắc nghiệm ${idx + 1}</span>
+            <button onclick="removeVisualMcqItem(${idx})" class="text-xs font-bold text-red-600 hover:text-red-700 px-2 py-1 rounded hover:bg-red-50">
+              🗑️ Xóa câu
+            </button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nội dung câu hỏi:</label>
+            <input type="text" value="${escapeAttr(item.question)}" oninput="draftData.mcq[${idx}].question = this.value"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${[0, 1, 2, 3].map(o => `
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Đáp án ${letters[o]}:</label>
+                <input type="text" value="${escapeAttr(opts[o] || "")}" oninput="draftData.mcq[${idx}].options[${o}] = this.value"
+                  class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+            `).join("")}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Đáp án đúng:</label>
+              <select onchange="draftData.mcq[${idx}].answer = Number(this.value)"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-emerald-700 focus:outline-none focus:border-blue-500">
+                <option value="0" ${Number(item.answer) === 0 ? "selected" : ""}>Đáp án A</option>
+                <option value="1" ${Number(item.answer) === 1 ? "selected" : ""}>Đáp án B</option>
+                <option value="2" ${Number(item.answer) === 2 ? "selected" : ""}>Đáp án C</option>
+                <option value="3" ${Number(item.answer) === 3 ? "selected" : ""}>Đáp án D</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Giải thích ngắn gọn:</label>
+              <input type="text" value="${escapeAttr(item.explanation || "")}" oninput="draftData.mcq[${idx}].explanation = this.value"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-blue-500" />
+            </div>
+          </div>
+        `;
+        mcqListEl.appendChild(wrap);
+      });
+
+      essayListEl.innerHTML = "";
+      draftData.essay.forEach((item, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3";
+        wrap.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-sky-700 uppercase">Câu tự luận ${idx + 1}</span>
+            <button onclick="removeVisualEssayItem(${idx})" class="text-xs font-bold text-red-600 hover:text-red-700 px-2 py-1 rounded hover:bg-red-50">
+              🗑️ Xóa câu
+            </button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Đề bài tự luận:</label>
+            <textarea rows="2" oninput="draftData.essay[${idx}].question = this.value"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-sky-500">${escapeHtml(item.question)}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Gợi ý đáp án mẫu:</label>
+            <textarea rows="3" oninput="draftData.essay[${idx}].sampleAnswer = this.value"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-sky-500">${escapeHtml(item.sampleAnswer)}</textarea>
+          </div>
+        `;
+        essayListEl.appendChild(wrap);
+      });
+    }
+
+    function addVisualMcqItem() {
+      if (!draftData) return;
+      draftData.mcq.push({
+        question: "Câu hỏi mới...",
+        options: ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
+        answer: 0,
+        explanation: "Giải thích đáp án đúng."
+      });
+      renderVisualEditor();
+    }
+
+    function removeVisualMcqItem(idx) {
+      if (!draftData) return;
+      draftData.mcq.splice(idx, 1);
+      renderVisualEditor();
+    }
+
+    function addVisualEssayItem() {
+      if (!draftData) return;
+      draftData.essay.push({
+        question: "Câu hỏi tự luận mới...",
+        sampleAnswer: "Gợi ý đáp án mẫu..."
+      });
+      renderVisualEditor();
+    }
+
+    function removeVisualEssayItem(idx) {
+      if (!draftData) return;
+      draftData.essay.splice(idx, 1);
+      renderVisualEditor();
+    }
+
+    function copyJsonToClipboard() {
+      syncMetaFromInputsToDraft();
+      const text = JSON.stringify(draftData, null, 2);
+      navigator.clipboard?.writeText(text).then(() => {
+        showToastMessage("📋 Đã sao chép JSON vào bộ nhớ tạm!");
+      }).catch(() => {
+        const ta = document.getElementById("jsonTextarea");
+        ta.value = text;
+        ta.select();
+        document.execCommand("copy");
+        showToastMessage("📋 Đã sao chép JSON!");
+      });
+    }
+
+    function saveEditorChanges() {
+      const isJsonMode = !document.getElementById("jsonEditorContainer").classList.contains("hidden");
+      if (isJsonMode) {
+        const rawText = document.getElementById("jsonTextarea").value.trim();
+        const errEl = document.getElementById("jsonErrorMsg");
+        try {
+          const parsed = JSON.parse(rawText);
+          if (!parsed || !Array.isArray(parsed.mcq) || !Array.isArray(parsed.essay)) {
+            throw new Error("JSON cần có đủ 2 mảng 'mcq' và 'essay'.");
+          }
+          errEl.classList.add("hidden");
+          draftData = parsed;
+        } catch (err) {
+          errEl.textContent = "❌ Lỗi cú pháp JSON: " + err.message;
+          errEl.classList.remove("hidden");
+          return;
+        }
+      } else {
+        syncMetaFromInputsToDraft();
+      }
+
+      quizData = JSON.parse(JSON.stringify(draftData));
+      saveQuizData(quizData);
+      closeEditorModal();
+
+      userAnswers = {};
+      flaggedQuestions = {};
+      essayAnswers = {};
+      isSubmitted = false;
+      document.getElementById("resultSummaryBox").classList.add("hidden");
+      document.getElementById("submitMcqBtn").classList.remove("hidden");
+      document.getElementById("topSubmitBtn").classList.remove("hidden");
+      document.getElementById("resetMcqBottomBtn").classList.add("hidden");
+      document.getElementById("statProgressLabel").textContent = "Đã trả lời";
+
+      applyHeaderAndStats();
+      renderMcqSection();
+      renderEssaySection();
+      startTimer();
+      showToastMessage("✅ Đã cập nhật bộ đề mới thành công!");
+    }
+
+    function exportStandaloneHtml() {
+      syncMetaFromInputsToDraft();
+      const dataToExport = draftData ? draftData : quizData;
+      const serialized = JSON.stringify(dataToExport, null, 2).replace(/<\/script>/gi, "<\\/script>");
+
+      let htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const regex = /(const DEFAULT_QUIZ_DATA = )[\s\S]*?(;\s*let quizData = loadQuizData\(\);)/;
+      if (regex.test(htmlSource)) {
+        htmlSource = htmlSource.replace(regex, `$1${serialized}$2`);
+      }
+
+      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToastMessage("⬇️ Đã tải file index.html hoàn chỉnh!");
+    }
+
+    function resetSavedBank() {
+      if (!confirm("Khôi phục lại toàn bộ câu hỏi gốc ban đầu?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      quizData = JSON.parse(JSON.stringify(DEFAULT_QUIZ_DATA));
+      userAnswers = {};
+      flaggedQuestions = {};
+      essayAnswers = {};
+      isSubmitted = false;
+      document.getElementById("resultSummaryBox").classList.add("hidden");
+      document.getElementById("submitMcqBtn").classList.remove("hidden");
+      document.getElementById("topSubmitBtn").classList.remove("hidden");
+      document.getElementById("resetMcqBottomBtn").classList.add("hidden");
+      document.getElementById("statProgressLabel").textContent = "Đã trả lời";
+      applyHeaderAndStats();
+      renderMcqSection();
+      renderEssaySection();
+      startTimer();
+      showToastMessage("♻️ Đã khôi phục bộ đề gốc!");
+    }
+
+    let toastTimeout = null;
+    function showToastMessage(msg) {
+      const toast = document.getElementById("toastMessage");
+      const toastText = document.getElementById("toastText");
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== "string") return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
